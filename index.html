@@ -377,8 +377,7 @@ function render(){
 const modal=document.getElementById('modal');
 function abrirDia(d){
   const data=CONTENIDO[d];
-  const esNueva=!abiertas().includes(d);
-  if(esNueva) enviarRegistro({evento:'Abrió la puerta '+d});
+  enviarRegistro({evento:'Abrió la puerta '+d});
   document.getElementById('m-dia').textContent=`${d} de ${nombresMes[MONTH-1]}`;
   const tit=document.getElementById('m-titulo');
   const cuerpo=document.getElementById('m-cuerpo');
