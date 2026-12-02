@@ -122,6 +122,11 @@
   .cupon .detalle{font-size:.95rem;color:#6a5536;}
   .cupon .tijera{font-size:1.1rem;color:#c79a4e;margin-top:10px;}
   .cupon-nota{text-align:center;font-style:italic;font-size:.92rem;color:#8a6a3a;margin-top:14px;}
+  .santa-text{width:100%;min-height:120px;margin:16px 0 14px;padding:12px 14px;border-radius:10px;
+    border:1.5px solid #c79a4e;background:#fffdf7;color:#4a3518;font-family:Georgia,serif;
+    font-size:1rem;line-height:1.6;resize:vertical;}
+  .santa-text:focus{outline:none;border-color:#a9782e;box-shadow:0 0 0 2px rgba(201,154,78,.25);}
+  .santa-aviso{text-align:center;color:#b5603a;font-style:italic;font-size:.9rem;margin-top:10px;min-height:1em;}
 
   /* ---- bienvenida ---- */
   .bienvenida{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -169,7 +174,7 @@
     <p>Siempre he sabido lo mucho que amas la Navidad, y justo por eso nació esto.</p>
     <p>No quería que diciembre fuera solo esperar un día para que se sintiera especial. Quería que <em>todo</em> el mes lo fuera, que cada mañana tuvieras algo pequeñito esperándote, una razón más para sonreír.</p>
     <p>Así que te armé esto: una puerta por día, una sorpresa por día. Ábrelas sin apuro, de a una, cuando el reloj llegue a su fecha.</p>
-    <p>Feliz diciembre.</p>
+    <p>Feliz diciembre, mi amor.</p>
     <div class="carta-firma">De: C</div>
     <button class="btn" id="entrar">Abrir el calendario ✨</button>
   </div>
@@ -245,12 +250,12 @@ const CONTENIDO = {
 
   /* --- Días 3, 4 y 5: cupones de ejemplo, cámbialos a tu gusto --- */
   3: {
-    tipo:'cupon',
-    titulo:'Este sí lo puedes gastar ya',
-    intro:'A diferencia del de ayer, este no hay que esperarlo. Lo puedes usar hoy mismo, ahora, cuando lo necesites.',
-    concepto:'Un abrazo de los largos',
-    detalle:'De esos que no se sueltan hasta que tú digas que ya.',
-    nota:'Sin límite de usos. Repítelo las veces que haga falta.'
+    tipo:'santa',
+    titulo:'¿Y tu carta a Santa?',
+    mensaje:'Wau... al parecer Santa no dejó ningún regalo aquí.\n\nPero sí me contó algo: que hace muchísimos años que no le escribes una carta pidiéndole un regalo, ¿eh?\n\nMe pidió que se la escribieras aquí mismo. Porque si no... te va a traer carbón, y no se va a comer ni tus galletas ni tu leche.',
+    placeholder:'Querido Santa: este año quiero pedirte...',
+    boton:'Enviársela a Santa 🎅',
+    gracias:'Listo, Santa ya la tiene en sus manos. 🎄 (Pórtate bien igual, por si acaso.)'
   },
   4: {
     tipo:'cupon',
@@ -308,6 +313,38 @@ const LS_KEY='adviento_abiertas_'+YEAR;
 function abiertas(){ try{return JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){return [];} }
 function marcarAbierta(d){ const a=abiertas(); if(!a.includes(d)){a.push(d);localStorage.setItem(LS_KEY,JSON.stringify(a));} }
 
+const LS_CARTAS='adviento_cartas_'+YEAR;
+function cartasEnviadas(){ try{return JSON.parse(localStorage.getItem(LS_CARTAS))||[];}catch(e){return [];} }
+function cartaEnviada(d){ return cartasEnviadas().includes(d); }
+function marcarCartaEnviada(d){ const a=cartasEnviadas(); if(!a.includes(d)){a.push(d);localStorage.setItem(LS_CARTAS,JSON.stringify(a));} }
+
+/* ====== REGISTRO PRIVADO → Hoja de Google (solo tú lo ves, ella no) ======
+   Cada vez que ella abre una puerta por primera vez, y cuando envía
+   su carta a Santa, se registra una fila en TU hoja de cálculo privada
+   (con la fecha y hora que anota Google).
+   Rellena estos 3 datos con los de TU formulario (ver instrucciones).
+   Si quedan en blanco, no se envía nada y la página funciona igual. */
+const GFORM = {
+  url:          'https://docs.google.com/forms/d/e/1FAIpQLSfmR8C1vl6EqZHdmD3qfCJtkQ4sEhzfGpclz8M_kNMfG6gNEw/formResponse',
+  entryEvento:  'entry.94015153',   // campo "Evento"
+  entryDetalle: 'entry.66320889'    // campo "Detalle"
+};
+
+function enviarRegistro(datos){
+  if(!GFORM.url || !GFORM.entryEvento) return;
+  const detalle = datos.texto ? datos.texto : (datos.cuando || new Date().toLocaleString('es-CL'));
+  const params = new URLSearchParams();
+  params.append(GFORM.entryEvento, datos.evento || '');
+  if(GFORM.entryDetalle) params.append(GFORM.entryDetalle, detalle);
+  try{
+    fetch(GFORM.url, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: params.toString()
+    }).catch(function(){});
+  }catch(e){}
+}
+
 const nombresMes=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
 function hoyEs(d){
@@ -340,6 +377,8 @@ function render(){
 const modal=document.getElementById('modal');
 function abrirDia(d){
   const data=CONTENIDO[d];
+  const esNueva=!abiertas().includes(d);
+  if(esNueva) enviarRegistro({evento:'Abrió la puerta '+d});
   document.getElementById('m-dia').textContent=`${d} de ${nombresMes[MONTH-1]}`;
   const tit=document.getElementById('m-titulo');
   const cuerpo=document.getElementById('m-cuerpo');
@@ -368,6 +407,26 @@ function abrirDia(d){
     if(data.nota) html+=`<p class="cupon-nota">${data.nota}</p>`;
     if(data.firma) html+=`<div class="firma">${data.firma}</div>`;
     cuerpo.innerHTML=html;
+  } else if(data.tipo==='santa'){
+    tit.textContent=data.titulo||'';
+    const yaEnviada=cartaEnviada(d);
+    let html=`<p style="white-space:pre-line">${data.mensaje||''}</p>`;
+    if(yaEnviada){
+      html+=`<p class="cupon-nota">${data.gracias||'Ya está enviada. 🎄'}</p>`;
+      cuerpo.innerHTML=html;
+    }else{
+      html+=`<textarea id="santa-text" class="santa-text" placeholder="${(data.placeholder||'').replace(/"/g,'&quot;')}"></textarea>
+             <div style="text-align:center"><button class="btn" id="santa-enviar">${data.boton||'Enviar'}</button></div>
+             <p class="santa-aviso" id="santa-aviso"></p>`;
+      cuerpo.innerHTML=html;
+      document.getElementById('santa-enviar').addEventListener('click',()=>{
+        const txt=document.getElementById('santa-text').value.trim();
+        if(txt.length<2){ document.getElementById('santa-aviso').textContent='Escríbele algo primero 🎅'; return; }
+        enviarRegistro({evento:'Carta a Santa (puerta 3)', texto:txt});
+        marcarCartaEnviada(d);
+        cuerpo.innerHTML=`<p style="white-space:pre-line">${data.mensaje||''}</p><p class="cupon-nota">${data.gracias||'Ya está enviada. 🎄'}</p>`;
+      });
+    }
   } else if(data.tipo==='texto'){
     tit.textContent=data.titulo||'';
     cuerpo.innerHTML=(data.parrafos||[]).map(p=>`<p>${p}</p>`).join('')+(data.firma?`<div class="firma">— ${data.firma}</div>`:'');
