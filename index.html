@@ -127,6 +127,17 @@
     font-size:1rem;line-height:1.6;resize:vertical;}
   .santa-text:focus{outline:none;border-color:#a9782e;box-shadow:0 0 0 2px rgba(201,154,78,.25);}
   .santa-aviso{text-align:center;color:#b5603a;font-style:italic;font-size:.9rem;margin-top:10px;min-height:1em;}
+  .raspa-status{text-align:center;font-size:.85rem;color:#8a6a3a;margin:6px 0 2px;min-height:1em;}
+  .raspa-card{position:relative;border-radius:14px;overflow:hidden;min-height:150px;margin:14px 0;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#fffdf7;border:2px dashed #c79a4e;}
+  .raspa-contenido{padding:20px 16px;width:100%;}
+  .raspa-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;}
+  .raspa-msg{font-size:1.15rem;font-style:italic;color:#4a3518;line-height:1.55;}
+  .raspa-intento{color:#9a7038;}
+  .raspa-hist{margin-top:18px;}
+  .raspa-hist summary{cursor:pointer;text-align:center;font-size:.85rem;color:#a98a4a;}
+  .raspa-hist-item{border-top:1px solid rgba(58,44,26,.15);padding:10px 2px;font-size:1rem;font-style:italic;color:#5a3d1e;text-align:center;}
 
   /* ---- bienvenida ---- */
   .bienvenida{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -258,12 +269,37 @@ const CONTENIDO = {
     gracias:'Listo, Santa ya la tiene en sus manos. 🎄 (Pórtate bien igual, por si acaso.)'
   },
   4: {
-    tipo:'cupon',
-    titulo:'Para una tarde de las nuestras',
-    intro:'Hay planes que no necesitan nada especial, solo estar. Este es de esos.',
-    concepto:'Una tarde de película',
-    detalle:'La eliges tú, aunque sea la misma de siempre. Yo pongo las palomitas.',
-    nota:'Se disfruta mejor con frazada y pereza de levantarse.'
+    tipo:'raspa',
+    titulo:'Raspa y gana',
+    intro:'Hoy es distinto: cada hora aparece una raspa nueva. Si no la usas, no se pierde, se te van guardando. En total son 24. Ráspalas con el dedo y a ver qué sale... (ojo, no todas traen premio 👀).',
+    /* 24 raspas en orden. tipo: 'frase' (linda), 'intento' (vacía), 'cupon' (premio).
+       Cámbialas a tu gusto; la última es el cupón "Ven a verme". */
+    raspas:[
+      { tipo:'frase', texto:'Hey... todavía recuerdo la primera vez que te vi: hiciste que mi corazón saltara de un lado a otro.' },
+      { tipo:'frase', texto:'Si te preguntas si pienso en ti ahora mismo... sí, justo ahora.' },
+      { tipo:'frase', texto:'Eres mi parte favorita del día, incluso de los días malos.' },
+      { tipo:'intento', texto:'¡Sigue intentando! Esta salió vacía... pero tú nunca lo estás.' },
+      { tipo:'frase', texto:'Me gustas más que ayer, y ayer ya era bastante.' },
+      { tipo:'frase', texto:'Si pudiera, te robaría una sonrisa y me la quedaría de amuleto.' },
+      { tipo:'frase', texto:'Pequeño recordatorio: eres suficiente, siempre lo has sido.' },
+      { tipo:'frase', texto:'Tengo ganas de abrazarte ahora mismo. Déjalo como pendiente.' },
+      { tipo:'frase', texto:'Contigo hasta esperar se siente bien.' },
+      { tipo:'frase', texto:'Me haces reír de esas risas que no se fingen.' },
+      { tipo:'frase', texto:'Eres bonita incluso cuando crees que no.' },
+      { tipo:'frase', texto:'Si esto fuera un juego, tú ya ganaste el premio mayor: yo. (modesto, lo sé).' },
+      { tipo:'intento', texto:'¡Sigue intentando! Santa dice que la suerte vuelve en la próxima.' },
+      { tipo:'frase', texto:'Gracias por existir justo al mismo tiempo que yo.' },
+      { tipo:'frase', texto:'Te elegiría otra vez, y otra, y otra.' },
+      { tipo:'frase', texto:'Hay días en que solo quiero pausar todo y quedarme contigo.' },
+      { tipo:'frase', texto:'Tu nombre es mi palabra favorita, sin competencia.' },
+      { tipo:'frase', texto:'Cada "buenos días" tuyo me arregla el día entero.' },
+      { tipo:'frase', texto:'Si te sientes sola, lee esto otra vez: estoy aquí.' },
+      { tipo:'intento', texto:'¡Sigue intentando! Pista: lo mejor viene al final...' },
+      { tipo:'frase', texto:'Me encantan tus manías, hasta las que tú odias.' },
+      { tipo:'frase', texto:'Prometo seguir eligiéndote en los días difíciles.' },
+      { tipo:'frase', texto:'Casi, casi... la última vale la pena, lo juro.' },
+      { tipo:'cupon', concepto:'Ven a verme', detalle:'No importa la hora ni el día. Cuando sea, aparezco (o apareces). Este vale no caduca jamás.' }
+    ]
   },
   5: {
     tipo:'cupon',
@@ -343,6 +379,102 @@ function enviarRegistro(datos){
       body: params.toString()
     }).catch(function(){});
   }catch(e){}
+}
+
+/* ====== Raspa y gana (puerta 4) ====== */
+let raspaInterval=null;
+function raspaCount(d){ try{return parseInt(localStorage.getItem('adviento_raspa_'+YEAR+'_'+d),10)||0;}catch(e){return 0;} }
+function setRaspaCount(d,n){ try{localStorage.setItem('adviento_raspa_'+YEAR+'_'+d,n);}catch(e){} }
+function contenidoRaspa(item){
+  if(item.tipo==='cupon'){
+    return '<div class="cupon" style="margin:0"><div class="vale">Vale por</div><div class="concepto">'+(item.concepto||'')+'</div><div class="detalle">'+(item.detalle||'')+'</div><div class="tijera">✂ - - - - - - - -</div></div>';
+  }
+  if(item.tipo==='intento'){ return '<div class="raspa-msg raspa-intento">'+(item.texto||'¡Sigue intentando!')+'</div>'; }
+  return '<div class="raspa-msg">'+(item.texto||'')+'</div>';
+}
+function textoPlano(item){ return item.tipo==='cupon' ? ('CUPÓN: '+(item.concepto||'')+' — '+(item.detalle||'')) : (item.texto||''); }
+
+function initRaspa(canvas, onDone){
+  const card=canvas.parentElement;
+  const ctx=canvas.getContext('2d');
+  canvas.width=card.clientWidth||300; canvas.height=card.clientHeight||150;
+  (function foil(){
+    ctx.globalCompositeOperation='source-over';
+    const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    g.addColorStop(0,'#bdb7cb'); g.addColorStop(.5,'#938da3'); g.addColorStop(1,'#bdb7cb');
+    ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='rgba(255,255,255,.85)'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='italic 17px Georgia'; ctx.fillText('Raspa aquí ✨', canvas.width/2, canvas.height/2);
+  })();
+  let drawing=false, done=false, moves=0;
+  function pos(e){ const r=canvas.getBoundingClientRect(); return {x:(e.clientX-r.left)*(canvas.width/(r.width||canvas.width)), y:(e.clientY-r.top)*(canvas.height/(r.height||canvas.height))}; }
+  function scratch(x,y){ ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.fill(); }
+  function pct(){ try{ const img=ctx.getImageData(0,0,canvas.width,canvas.height).data; let clear=0,tot=0; for(let i=3;i<img.length;i+=80){ tot++; if(img[i]===0) clear++; } return tot?clear/tot:0; }catch(e){return 0;} }
+  function finish(){ if(done)return; done=true; canvas.style.transition='opacity .45s'; canvas.style.opacity='0'; setTimeout(function(){ if(canvas.parentElement) canvas.remove(); onDone(); },450); }
+  function down(e){ drawing=true; try{canvas.setPointerCapture(e.pointerId);}catch(_){} const p=pos(e); scratch(p.x,p.y); }
+  function move(e){ if(!drawing||done)return; e.preventDefault(); const p=pos(e); scratch(p.x,p.y); if((++moves%10)===0 && pct()>0.5) finish(); }
+  function up(){ drawing=false; if(!done && pct()>0.45) finish(); }
+  canvas.addEventListener('pointerdown',down);
+  canvas.addEventListener('pointermove',move);
+  canvas.addEventListener('pointerup',up);
+  canvas.addEventListener('pointerleave',up);
+}
+
+function renderRaspa(d, data, cuerpo){
+  const total=data.raspas.length;
+  const start=fechaDia(4).getTime();
+  function disponibles(){ if(PREVIEW) return total; const h=Math.floor((Date.now()-start)/3600000); return Math.max(0, Math.min(total, h+1)); }
+  function hechas(){ return Math.min(raspaCount(d), total); }
+  function actualizarStatus(){
+    const st=document.getElementById('raspa-status'); if(!st) return;
+    const disp=disponibles(), hecho=hechas(), pend=Math.max(0,disp-hecho);
+    let s='';
+    if(hecho>=total){ s='Completaste las 24. 🎉'; }
+    else{
+      s = pend>0 ? ('Tienes '+pend+' raspa'+(pend>1?'s':'')+' lista'+(pend>1?'s':'')+'.') : 'Ya raspaste las disponibles por ahora.';
+      if(PREVIEW){ s+=' (modo prueba: todas liberadas)'; }
+      else if(disp<total){
+        const left=Math.max(0, start+disp*3600000-Date.now());
+        const m=Math.floor(left/60000), sec=Math.floor((left%60000)/1000);
+        s+=' Próxima en '+m+':'+String(sec).padStart(2,'0')+'.';
+      }
+    }
+    st.textContent=s;
+    if(document.getElementById('raspa-espera') && pend>0) pintar();
+  }
+  function pintar(justIdx){
+    const disp=disponibles(), hecho=hechas(), pend=Math.max(0,disp-hecho);
+    let html='<p style="white-space:pre-line">'+(data.intro||'')+'</p><p class="raspa-status" id="raspa-status"></p><div id="raspa-main"></div><div id="raspa-after"></div>';
+    if(hecho>0){
+      let h='';
+      for(let i=0;i<hecho;i++){ h+='<div class="raspa-hist-item">'+contenidoRaspa(data.raspas[i])+'</div>'; }
+      html+='<details class="raspa-hist"><summary>Ya reveladas ('+hecho+'/'+total+')</summary>'+h+'</details>';
+    }
+    cuerpo.innerHTML=html;
+    const main=document.getElementById('raspa-main');
+    const after=document.getElementById('raspa-after');
+    if(justIdx!=null){
+      main.innerHTML='<div class="raspa-card"><div class="raspa-contenido">'+contenidoRaspa(data.raspas[justIdx])+'</div></div>';
+      if(hecho>=total) after.innerHTML='<p class="cupon-nota">¡Las raspaste todas (24/24)! 🎉</p>';
+      else if(pend>0) after.innerHTML='<div style="text-align:center"><button class="btn" id="raspa-next">Raspar la siguiente ▸ ('+pend+')</button></div>';
+      else after.innerHTML='<p class="cupon-nota" id="raspa-espera">Vuelve en un rato por la próxima. 🎄</p>';
+      const nb=document.getElementById('raspa-next'); if(nb) nb.addEventListener('click',function(){pintar();});
+    } else {
+      if(hecho>=total){ main.innerHTML='<p class="cupon-nota">¡Las raspaste todas (24/24)! 🎉</p>'; }
+      else if(pend>0){
+        const idx=hecho;
+        main.innerHTML='<div class="raspa-card"><div class="raspa-contenido">'+contenidoRaspa(data.raspas[idx])+'</div><canvas class="raspa-canvas" id="raspa-canvas"></canvas></div>';
+        const cv=document.getElementById('raspa-canvas');
+        initRaspa(cv, function(){ setRaspaCount(d, hechas()+1); enviarRegistro({evento:'Raspó la #'+(idx+1)+' (puerta 4)', texto:textoPlano(data.raspas[idx])}); pintar(idx); });
+      } else {
+        main.innerHTML='<p class="cupon-nota" id="raspa-espera">Aún no hay raspas nuevas. Vuelve en un rato. 🎄</p>';
+      }
+    }
+    actualizarStatus();
+  }
+  if(raspaInterval){ clearInterval(raspaInterval); }
+  raspaInterval=setInterval(actualizarStatus,1000);
+  pintar();
 }
 
 const nombresMes=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -426,6 +558,14 @@ function abrirDia(d){
         cuerpo.innerHTML=`<p style="white-space:pre-line">${data.mensaje||''}</p><p class="cupon-nota">${data.gracias||'Ya está enviada. 🎄'}</p>`;
       });
     }
+  } else if(data.tipo==='raspa'){
+    tit.textContent=data.titulo||'Raspa y gana';
+    renderRaspa(d, data, cuerpo);
+    marcarAbierta(d);
+    abiertoEn=Date.now();
+    modal.classList.add('show');
+    render();
+    return;
   } else if(data.tipo==='texto'){
     tit.textContent=data.titulo||'';
     cuerpo.innerHTML=(data.parrafos||[]).map(p=>`<p>${p}</p>`).join('')+(data.firma?`<div class="firma">— ${data.firma}</div>`:'');
@@ -437,7 +577,7 @@ function abrirDia(d){
   render();
 }
 let abiertoEn=0, bajoEnFondo=false;
-function cerrarModal(){ modal.classList.remove('show'); }
+function cerrarModal(){ modal.classList.remove('show'); if(raspaInterval){clearInterval(raspaInterval);raspaInterval=null;} }
 document.getElementById('cerrar').addEventListener('click',cerrarModal);
 modal.addEventListener('mousedown',e=>{ bajoEnFondo=(e.target===modal); });
 modal.addEventListener('click',e=>{ if(e.target===modal && bajoEnFondo && Date.now()-abiertoEn>250) cerrarModal(); });
