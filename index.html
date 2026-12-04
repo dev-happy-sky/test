@@ -138,6 +138,39 @@
   .raspa-hist{margin-top:18px;}
   .raspa-hist summary{cursor:pointer;text-align:center;font-size:.85rem;color:#a98a4a;}
   .raspa-hist-item{border-top:1px solid rgba(58,44,26,.15);padding:10px 2px;font-size:1rem;font-style:italic;color:#5a3d1e;text-align:center;}
+  /* ---- ruleta ---- */
+  .ruleta-wrap{position:relative;width:260px;max-width:78vw;margin:16px auto 6px;}
+  .ruleta-svg{width:100%;height:auto;display:block;transform-origin:50% 50%;border-radius:50%;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .ruleta-wrap.dorada .ruleta-svg{box-shadow:0 0 0 3px #f0d79a, 0 8px 30px rgba(232,192,106,.55);}
+  .ruleta-pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:3;
+    width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;
+    border-top:22px solid #fff6e0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));}
+  .btn-mini{font-size:.8rem;padding:7px 13px;box-shadow:0 4px 12px rgba(0,0,0,.15);}
+  .btn-rojo{background:linear-gradient(135deg,#c0392b,#a62f22);color:#fff6e0;}
+  .ruleta-status{text-align:center;font-size:.85rem;color:#8a6a3a;margin:4px 0;min-height:1em;}
+  .ruleta-res{margin-top:14px;}
+  .ruleta-res-tit{text-align:center;font-size:.9rem;color:#a98a4a;margin-bottom:8px;}
+  .ruleta-res-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+    border-top:1px solid rgba(58,44,26,.15);padding:9px 2px;font-size:.98rem;font-style:italic;color:#5a3d1e;}
+  .ruleta-landed{text-align:center;font-size:1.1rem;color:#5a3d1e;padding:16px 8px;font-style:italic;}
+  .ruleta-leyenda{margin-top:16px;}
+  .ruleta-leyenda summary{cursor:pointer;text-align:center;font-size:.85rem;color:#a98a4a;}
+  .ruleta-leyenda ol{margin:8px 0 0 24px;color:#5a3d1e;font-size:.92rem;line-height:1.7;}
+  .ruleta-risk-aviso{text-align:center;font-size:.82rem;color:#b5603a;font-style:italic;margin-top:8px;}
+  .cupon-dorado{border-color:#e8c06a;background:repeating-linear-gradient(45deg,rgba(232,192,106,.2),rgba(232,192,106,.2) 10px,transparent 10px,transparent 20px);}
+  /* ---- libro + canción ---- */
+  .libro-card{border-left:4px solid #c79a4e;background:rgba(232,192,106,.1);border-radius:8px;
+    padding:16px 18px;margin:16px 0;}
+  .libro-cap{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#a98a4a;margin-bottom:10px;}
+  .libro-extracto{font-size:1.1rem;font-style:italic;line-height:1.7;color:#4a3518;}
+  .libro-ref{text-align:right;margin-top:10px;font-style:italic;color:#8a6a3a;font-size:.92rem;}
+  .cancion-card{text-align:center;margin-top:20px;padding:18px 16px;border-radius:14px;
+    background:linear-gradient(150deg,#2a2150,#3a2f63);color:var(--crema);box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .cancion-ico{font-size:1.6rem;}
+  .cancion-tit{font-style:italic;font-size:1.15rem;margin:6px 0 14px;}
+  .cancion-link{display:inline-block;margin-top:12px;color:#e6a4a0;font-size:.85rem;font-style:italic;}
+  .cancion-sub{font-size:.8rem;color:#c9cbe4;font-style:italic;margin-top:4px;}
 
   /* ---- bienvenida ---- */
   .bienvenida{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -302,15 +335,48 @@ const CONTENIDO = {
     ]
   },
   5: {
-    tipo:'cupon',
-    titulo:'Por si se te cruza un antojo',
-    intro:'A veces lo que uno quiere no es nada grande: es solo ese antojo que aparece de la nada.',
-    concepto:'Tu antojo, el que sea',
-    detalle:'Lo que se te venga a la cabeza, salimos a buscarlo.',
-    nota:'Válido a cualquier hora, incluso a las tantas de la noche.'
+    tipo:'ruleta',
+    titulo:'¿Tentamos a la suerte?',
+    intro:'¿Tentemos un poco a la suerte? Contigo siempre ha sido golpes de suerte o mala suerte, las campanas ejemplo jeje.\n\nTienes 3 giros (uno cada 8 horas). Al final te quedas con UNO solo... o te la juegas por la ruleta dorada.',
+    /* Ruleta normal (8 premios). Cámbialos a tu gusto. */
+    premios:[
+      'Un beso donde tú quieras',
+      'Un abrazo de oso, de los largos',
+      'Una llamada a la hora que sea',
+      'Una foto mía (la que tú pidas)',
+      'Un "te amo" en audio',
+      'Buenos días personalizados por una semana',
+      'Un piropo diario por 3 días',
+      'Una sorpresa pequeña, a mi elección'
+    ],
+    /* Ruleta DORADA (8 premios especiales). Solo si arriesga todo. */
+    premiosDorada:[
+      'Una cita completa, yo invito todo',
+      'Un día entero a tu disposición: mandas tú',
+      'Una carta escrita a mano',
+      'Noche de pelis + tu comida favorita, todo listo por mí',
+      'Un regalo sorpresa físico que no esperas',
+      'Una escapada a donde tú elijas',
+      'Una tarde de mimos y masajes sin límite',
+      'Te cumplo un deseo, el que sea (dentro de lo posible 😅)'
+    ]
+  },
+
+  6: {
+    tipo:'cancion',
+    titulo:'Día 6',
+    intro:'Uf... ya llevamos 6 días. Quién diría que pasarían tan rápido haciendo esto. Quizás hoy un poco más de relajo y no tanta cursilería (sé que me lo agradecerás).',
+    libroPre:'Hay un libro que, a estas alturas, ya debería haberte regalado. Lo pensé para ti hace un buen tiempo... y todavía no te lo doy. Así que, por mientras, te dejo su comienzo:',
+    libroCapitulo:'GINGER',
+    libroExtracto:'Este no te lo escribo yo... lo tienes que leer tú. Toma tu libro, ve al capítulo de arriba (es el primero) y lee sus 2 primeras líneas. Ahí está lo que quería decirte hoy. 📖💛',
+    libroRef:'Nosotros en la luna',
+    cierre:'Espero que lo estés disfrutando tanto como yo todo esto.',
+    despedida:'Y para despedirme, porque ¿cómo me voy sin algo de Navidad? Te dejo una canción. Quiero que cuando la escuches, me recuerdes. Sé que es casi imposible que la pongan en algún lado (no mucha gente la conoce)... así que será una más de nuestras canciones.',
+    cancionTitulo:'Introducing Me — Camp Rock 2',
+    youtubeId:'4sLnp4so6P4'
   }
 
-  /* Del 6 en adelante lo vamos agregando juntos. */
+  /* Del 7 en adelante lo vamos agregando juntos. */
 };
 
 /* ========================================================= */
@@ -477,6 +543,197 @@ function renderRaspa(d, data, cuerpo){
   pintar();
 }
 
+/* ====== Ruleta (puerta 5) ====== */
+let ruletaInterval=null;
+function rulRes(d){ try{return JSON.parse(localStorage.getItem('adviento_rulres_'+YEAR+'_'+d))||[];}catch(e){return [];} }
+function setRulRes(d,a){ try{localStorage.setItem('adviento_rulres_'+YEAR+'_'+d, JSON.stringify(a));}catch(e){} }
+function rulFin(d){ try{return JSON.parse(localStorage.getItem('adviento_rulfin_'+YEAR+'_'+d));}catch(e){return null;} }
+function setRulFin(d,o){ try{localStorage.setItem('adviento_rulfin_'+YEAR+'_'+d, JSON.stringify(o));}catch(e){} }
+
+function renderRuleta(d, data, cuerpo){
+  const premiosN=data.premios, premiosD=data.premiosDorada;
+  const start=fechaDia(5).getTime();
+  const H=3600000;
+  let girando=false, modoDorada=false;
+  window.__rulRot=0;
+
+  function spinsUnlocked(){ if(PREVIEW) return 3; return Math.max(0, Math.min(3, Math.floor((Date.now()-start)/(8*H))+1)); }
+  function riskOpen(){ return PREVIEW || (Date.now() >= start + 16*H); }
+
+  function dibujar(premios, dorada){
+    const n=premios.length, size=260, r=128, cx=130, cy=130, seg=360/n;
+    const pal = dorada ? ['#e8c06a','#caa23e','#f0d79a','#b8862a'] : ['#c0392b','#1f7a52','#d98f3d','#2e6b4f'];
+    let s='<svg viewBox="0 0 '+size+' '+size+'" class="ruleta-svg" id="ruleta-svg">';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff6e0"/>';
+    for(let i=0;i<n;i++){
+      const a0=((i*seg)-90)*Math.PI/180, a1=(((i+1)*seg)-90)*Math.PI/180;
+      const x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+      s+='<path d="M'+cx+','+cy+' L'+x0.toFixed(2)+','+y0.toFixed(2)+' A'+r+','+r+' 0 0 1 '+x1.toFixed(2)+','+y1.toFixed(2)+' Z" fill="'+pal[i%pal.length]+'" stroke="#fff6e0" stroke-width="2"/>';
+      const am=((i+0.5)*seg-90)*Math.PI/180, lr=r*0.74;
+      const lx=cx+lr*Math.cos(am), ly=cy+lr*Math.sin(am);
+      s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="'+(dorada?'#4a3518':'#fff6e0')+'" font-size="18" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="Georgia">'+(i+1)+'</text>';
+    }
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="22" fill="'+(dorada?'#b8862a':'#5a3d1e')+'" stroke="#fff6e0" stroke-width="3"/>';
+    s+='<text x="'+cx+'" y="'+cy+'" font-size="16" text-anchor="middle" dominant-baseline="central">'+(dorada?'⭐':'🎁')+'</text>';
+    s+='</svg>';
+    return '<div class="ruleta-wrap '+(dorada?'dorada':'')+'"><div class="ruleta-pointer"></div>'+s+'</div>';
+  }
+
+  function legend(premios, dorada){
+    let h='<details class="ruleta-leyenda"><summary>Ver premios ('+(dorada?'dorada':'normal')+')</summary><ol>';
+    premios.forEach(function(p){ h+='<li>'+p+'</li>'; });
+    h+='</ol></details>';
+    return h;
+  }
+
+  function girar(premios, dorada, onLanded){
+    if(girando) return;
+    girando=true;
+    const n=premios.length, seg=360/n, idx=Math.floor(Math.random()*n);
+    const svg=document.getElementById('ruleta-svg');
+    const centerFromTop=(idx+0.5)*seg;
+    const base=((window.__rulRot%360)+360)%360;
+    let desired=((360-centerFromTop)%360+360)%360;
+    let delta=((desired-base)%360+360)%360 + 360*5;
+    window.__rulRot+=delta;
+    svg.style.transition='transform 4.2s cubic-bezier(.15,.7,.12,1)';
+    void svg.offsetWidth;
+    svg.style.transform='rotate('+window.__rulRot+'deg)';
+    setTimeout(function(){ girando=false; onLanded(idx); }, 4350);
+  }
+
+  function estadoTexto(){
+    const done=rulRes(d).length, unlocked=spinsUnlocked();
+    const puede=done<unlocked && done<3;
+    let s='Tiradas usadas: '+done+'/3.';
+    if(puede) s+=' Tienes un giro listo.';
+    else if(done<3){
+      if(PREVIEW) s+=' (modo prueba: 3 disponibles)';
+      else { const next=start+done*8*H, left=Math.max(0,next-Date.now()); s+=' Próximo giro en '+Math.floor(left/H)+'h '+String(Math.floor((left%H)/60000)).padStart(2,'0')+'m.'; }
+    } else s+=' Ya usaste tus 3 tiradas.';
+    return s;
+  }
+
+  function tarjetaPremio(txt, dorada){
+    return '<div class="cupon'+(dorada?' cupon-dorado':'')+'" style="margin-top:8px"><div class="vale">'+(dorada?'Premio dorado':'Tu premio')+'</div><div class="concepto">'+txt+'</div><div class="tijera">✂ - - - - - - - -</div></div><p class="cupon-nota">'+(dorada?'Te la jugaste y salió esto. ⭐':'Elegiste este. 💛')+'</p>';
+  }
+
+  function mostrarTirada(idx, n){
+    const info=document.getElementById('ruleta-info'); if(!info) return;
+    info.innerHTML='<div class="ruleta-landed">🎯 Giro '+n+': <strong>'+premiosN[idx]+'</strong></div>';
+    setTimeout(actualizarControles, 1700);
+  }
+
+  function actualizarControles(){
+    const info=document.getElementById('ruleta-info'); if(!info) return;
+    const res=rulRes(d), unlocked=spinsUnlocked(), done=res.length;
+    const puede=done<unlocked && done<3;
+    const st=document.getElementById('ruleta-status'); if(st) st.textContent=estadoTexto();
+    let h='';
+    if(puede) h+='<div style="text-align:center"><button class="btn" id="btn-girar">Girar 🎡</button></div>';
+    if(done>0){
+      h+='<div class="ruleta-res"><p class="ruleta-res-tit">Tus tiradas (quédate con una):</p>';
+      res.forEach(function(idx,k){ h+='<div class="ruleta-res-item"><span>'+(k+1)+') '+premiosN[idx]+'</span><button class="btn btn-mini" data-keep="'+idx+'">Me quedo con este 💛</button></div>'; });
+      h+='</div>';
+    }
+    if(riskOpen()){
+      h+='<div id="ruleta-risk" style="text-align:center;margin-top:14px"><button class="btn btn-rojo" id="btn-risk">Arriesgarlo todo ⭐</button><p class="ruleta-risk-aviso">Cambias tus tiradas por un giro en la ruleta dorada. Sin vuelta atrás.</p></div>';
+    } else if(!PREVIEW){
+      const left=Math.max(0, start+16*H-Date.now());
+      h+='<p class="ruleta-risk-aviso" style="margin-top:12px">"Arriesgarlo todo" se abre a las 16:00 (en '+Math.floor(left/H)+'h '+String(Math.floor((left%H)/60000)).padStart(2,'0')+'m).</p>';
+    }
+    info.innerHTML=h;
+    const bg=document.getElementById('btn-girar');
+    if(bg) bg.onclick=function(){ bg.disabled=true; girar(premiosN,false,function(idx){ const a=rulRes(d); a.push(idx); setRulRes(d,a); enviarRegistro({evento:'Ruleta puerta 5 — giro '+a.length, texto:premiosN[idx]}); mostrarTirada(idx,a.length); }); };
+    info.querySelectorAll('[data-keep]').forEach(function(b){ b.onclick=function(){ const idx=parseInt(b.getAttribute('data-keep'),10); setRulFin(d,{tipo:'normal',idx:idx}); enviarRegistro({evento:'Ruleta puerta 5 — se quedó con', texto:premiosN[idx]}); pintarTodo(); }; });
+    const br=document.getElementById('btn-risk');
+    if(br) br.onclick=function(){
+      const risk=document.getElementById('ruleta-risk');
+      risk.innerHTML='<p class="ruleta-risk-aviso">¿Segura? No hay arrepentimientos.</p><button class="btn btn-rojo" id="btn-risk-ok">Sí, a la dorada ⭐</button> <button class="btn btn-mini" id="btn-risk-no">Mejor no</button>';
+      document.getElementById('btn-risk-ok').onclick=function(){ modoDorada=true; pintarTodo(); };
+      document.getElementById('btn-risk-no').onclick=function(){ actualizarControles(); };
+    };
+  }
+
+  function pintarTodo(){
+    const fin=rulFin(d);
+    let html='<p style="white-space:pre-line">'+(data.intro||'')+'</p>';
+    if(fin){
+      const premios = fin.tipo==='dorada'?premiosD:premiosN;
+      html+='<div id="ruleta-final"></div>';
+      cuerpo.innerHTML=html;
+      document.getElementById('ruleta-final').innerHTML=tarjetaPremio(premios[fin.idx], fin.tipo==='dorada');
+      return;
+    }
+    if(modoDorada){
+      html+='<p class="ruleta-status">Lo que salga aquí es definitivo. ⭐</p>';
+      html+='<div id="ruleta-wheel">'+dibujar(premiosD,true)+'</div>';
+      html+='<div id="ruleta-info"><div style="text-align:center"><button class="btn btn-rojo" id="btn-girar-dorada">Girar la dorada ⭐</button></div></div>';
+      html+=legend(premiosD,true);
+      cuerpo.innerHTML=html;
+      window.__rulRot=0;
+      document.getElementById('btn-girar-dorada').onclick=function(){
+        const b=document.getElementById('btn-girar-dorada'); b.disabled=true;
+        girar(premiosD,true,function(idx){ enviarRegistro({evento:'Ruleta DORADA puerta 5 — arriesgó todo', texto:premiosD[idx]}); setRulFin(d,{tipo:'dorada',idx:idx}); setTimeout(pintarTodo,1200); });
+      };
+      return;
+    }
+    html+='<p class="ruleta-status" id="ruleta-status"></p>';
+    html+='<div id="ruleta-wheel">'+dibujar(premiosN,false)+'</div>';
+    html+='<div id="ruleta-info"></div>';
+    html+=legend(premiosN,false);
+    cuerpo.innerHTML=html;
+    window.__rulRot=0;
+    actualizarControles();
+  }
+
+  let lastU=spinsUnlocked(), lastR=riskOpen();
+  function tick(){
+    if(rulFin(d)||modoDorada||girando) return;
+    const st=document.getElementById('ruleta-status'); if(st) st.textContent=estadoTexto();
+    const u=spinsUnlocked(), ro=riskOpen();
+    if(u!==lastU || ro!==lastR){ lastU=u; lastR=ro; actualizarControles(); }
+  }
+  if(ruletaInterval){ clearInterval(ruletaInterval); }
+  ruletaInterval=setInterval(tick,1000);
+  pintarTodo();
+}
+
+/* ====== Canción / despedida (puerta 6) ====== */
+function renderCancion(d, data, cuerpo){
+  const id=data.youtubeId||'';
+  const watch='https://www.youtube.com/watch?v='+id;
+  let html='<p style="white-space:pre-line">'+(data.intro||'')+'</p>';
+  if(data.libroPre){ html+='<p style="white-space:pre-line">'+data.libroPre+'</p>'; }
+  if(data.libroExtracto){
+    html+='<div class="libro-card"><div class="libro-cap">Capítulo · '+(data.libroCapitulo||'')+'</div>'
+        + '<div class="libro-extracto">'+data.libroExtracto+'</div>'
+        + (data.libroRef?'<div class="libro-ref">— '+data.libroRef+'</div>':'')+'</div>';
+  }
+  if(data.cierre) html+='<p>'+data.cierre+'</p>';
+  if(data.despedida) html+='<p style="white-space:pre-line">'+data.despedida+'</p>';
+  html+='<div class="cancion-card">'
+      + '<div class="cancion-ico">🎵</div>'
+      + '<div class="cancion-tit">'+(data.cancionTitulo||'')+'</div>'
+      + '<div><button class="btn" id="cancion-toggle">⏸ Pausar</button></div>'
+      + '<a class="cancion-link" href="'+watch+'" target="_blank" rel="noopener">¿No suena? Ábrela en YouTube</a>'
+      + '<div class="cancion-sub">(para que suene, abre el regalo desde el link de internet, no el archivo suelto)</div>'
+      + '</div>';
+  // iframe oculto que reproduce (se crea dentro del toque de ella => el navegador permite el audio)
+  html+='<iframe id="yt-cancion" allow="autoplay" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" '
+      + 'src="https://www.youtube.com/embed/'+id+'?autoplay=1&enablejsapi=1&playsinline=1&loop=1&playlist='+id+'"></iframe>';
+  cuerpo.innerHTML=html;
+
+  let sonando=true;
+  const toggle=document.getElementById('cancion-toggle');
+  toggle.onclick=function(){
+    const f=document.getElementById('yt-cancion'); if(!f||!f.contentWindow) return;
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func: sonando?'pauseVideo':'playVideo',args:[]}),'*');
+    sonando=!sonando;
+    toggle.textContent = sonando?'⏸ Pausar':'▶ Reanudar';
+  };
+}
+
 const nombresMes=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
 function hoyEs(d){
@@ -566,6 +823,22 @@ function abrirDia(d){
     modal.classList.add('show');
     render();
     return;
+  } else if(data.tipo==='ruleta'){
+    tit.textContent=data.titulo||'Ruleta';
+    renderRuleta(d, data, cuerpo);
+    marcarAbierta(d);
+    abiertoEn=Date.now();
+    modal.classList.add('show');
+    render();
+    return;
+  } else if(data.tipo==='cancion'){
+    tit.textContent=data.titulo||'';
+    renderCancion(d, data, cuerpo);
+    marcarAbierta(d);
+    abiertoEn=Date.now();
+    modal.classList.add('show');
+    render();
+    return;
   } else if(data.tipo==='texto'){
     tit.textContent=data.titulo||'';
     cuerpo.innerHTML=(data.parrafos||[]).map(p=>`<p>${p}</p>`).join('')+(data.firma?`<div class="firma">— ${data.firma}</div>`:'');
@@ -577,7 +850,7 @@ function abrirDia(d){
   render();
 }
 let abiertoEn=0, bajoEnFondo=false;
-function cerrarModal(){ modal.classList.remove('show'); if(raspaInterval){clearInterval(raspaInterval);raspaInterval=null;} }
+function cerrarModal(){ modal.classList.remove('show'); if(raspaInterval){clearInterval(raspaInterval);raspaInterval=null;} if(ruletaInterval){clearInterval(ruletaInterval);ruletaInterval=null;} const yt=document.getElementById('yt-cancion'); if(yt){yt.remove();} }
 document.getElementById('cerrar').addEventListener('click',cerrarModal);
 modal.addEventListener('mousedown',e=>{ bajoEnFondo=(e.target===modal); });
 modal.addEventListener('click',e=>{ if(e.target===modal && bajoEnFondo && Date.now()-abiertoEn>250) cerrarModal(); });
