@@ -28,13 +28,13 @@
     overflow-x:hidden;
     position:relative;
   }
-
+ 
   /* ---- estrellas de fondo ---- */
   .cielo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
   .estrella{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;
     animation:titilar 3s ease-in-out infinite;}
   @keyframes titilar{0%,100%{opacity:.25;}50%{opacity:.9;}}
-
+ 
   /* ---- nieve ---- */
   .nieve{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
   .copo{position:absolute;top:-20px;color:#fff;opacity:.8;user-select:none;
@@ -43,7 +43,7 @@
     0%{transform:translateY(-20px) translateX(0) rotate(0);}
     100%{transform:translateY(105vh) translateX(40px) rotate(360deg);}
   }
-
+ 
   /* ---- contenido ---- */
   .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:34px 18px 70px;}
   header{text-align:center;margin-bottom:26px;}
@@ -53,11 +53,11 @@
   h1{font-size:clamp(2rem,7vw,3.4rem);margin:16px 0 6px;font-style:italic;font-weight:normal;
     color:var(--crema);text-shadow:2px 2px 0 rgba(0,0,0,.3), 4px 4px 0 rgba(232,192,106,.18);}
   .sub{color:#c9cbe4;font-style:italic;font-size:1rem;}
-
+ 
   /* ---- grilla de puertas ---- */
   .grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;}
   @media(min-width:620px){.grilla{grid-template-columns:repeat(6,1fr);gap:16px;}}
-
+ 
   .puerta{position:relative;aspect-ratio:1/1;border-radius:14px;cursor:pointer;
     background:linear-gradient(150deg,#2a2150,#3a2f63);
     border:1.5px solid rgba(232,192,106,.35);
@@ -69,7 +69,7 @@
   .puerta .candado{position:absolute;bottom:7px;font-size:.85rem;opacity:.65;}
   .puerta .fecha-min{position:absolute;bottom:6px;font-size:.52rem;letter-spacing:.5px;opacity:0;
     transition:opacity .2s;text-align:center;width:100%;color:#d9c79a;font-style:normal;}
-
+ 
   /* disponible (hoy): dorada y palpitando */
   .puerta.disponible{background:linear-gradient(150deg,var(--oro),var(--oro-suave));
     color:var(--marron);border-color:#fff3d4;
@@ -77,20 +77,20 @@
     animation:latir 1.8s ease-in-out infinite;}
   .puerta.disponible .num{text-shadow:none;}
   @keyframes latir{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
-
+ 
   /* abierta ya (visitada) */
   .puerta.abierta{background:linear-gradient(150deg,#514074,#3b2f5e);border-color:rgba(230,164,160,.6);}
   .puerta.abierta::after{content:'♥';position:absolute;top:6px;right:9px;color:var(--rosa);font-size:.9rem;}
-
+ 
   /* bloqueada (futuro) */
   .puerta.bloqueada{cursor:not-allowed;filter:saturate(.5) brightness(.8);opacity:.75;}
   .puerta.bloqueada:hover .fecha-min{opacity:1;}
   .puerta.bloqueada:hover .candado{opacity:0;}
-
+ 
   .puerta:not(.bloqueada):hover{transform:translateY(-3px) scale(1.03);
     box-shadow:0 12px 26px var(--sombra);}
   .puerta:not(.bloqueada):active{transform:scale(.97);}
-
+ 
   /* ---- modal ---- */
   .modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
     padding:18px;background:rgba(6,9,24,.72);backdrop-filter:blur(3px);}
@@ -113,7 +113,7 @@
   .poema{font-style:italic;line-height:1.9;white-space:pre-line;text-align:center;
     padding:6px 4px;color:#4a3518;}
   .firma{text-align:right;margin-top:18px;font-style:italic;color:#8a6a3a;}
-
+ 
   /* cupón */
   .cupon{border:2px dashed #c79a4e;border-radius:14px;padding:22px 16px;text-align:center;
     background:repeating-linear-gradient(45deg,rgba(232,192,106,.08),rgba(232,192,106,.08) 10px,transparent 10px,transparent 20px);}
@@ -171,7 +171,7 @@
   .cancion-tit{font-style:italic;font-size:1.15rem;margin:6px 0 14px;}
   .cancion-link{display:inline-block;margin-top:12px;color:#e6a4a0;font-size:.85rem;font-style:italic;}
   .cancion-sub{font-size:.8rem;color:#c9cbe4;font-style:italic;margin-top:4px;}
-
+ 
   /* ---- bienvenida ---- */
   .bienvenida{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
     padding:22px;background:linear-gradient(160deg,#0b1026,#1a2250);text-align:center;
@@ -194,22 +194,22 @@
     box-shadow:0 8px 22px rgba(232,192,106,.4);transition:transform .15s;}
   .btn:hover{transform:translateY(-2px);}
   .btn:active{transform:scale(.97);}
-
+ 
   .preview-aviso{position:fixed;top:0;left:0;right:0;z-index:40;text-align:center;
     background:rgba(230,164,160,.92);color:#3a2c1a;font-size:.8rem;padding:5px;letter-spacing:.5px;}
-
+ 
   footer{text-align:center;margin-top:40px;color:#8a8db0;font-size:.82rem;font-style:italic;}
-
+ 
   @media (prefers-reduced-motion: reduce){
     .estrella,.copo,.puerta.disponible{animation:none !important;}
   }
 </style>
 </head>
 <body>
-
+ 
 <div class="cielo" id="cielo"></div>
 <div class="nieve" id="nieve"></div>
-
+ 
 <!-- ===== PANTALLA DE BIENVENIDA ===== -->
 <div class="bienvenida" id="bienvenida">
   <div class="b-card">
@@ -223,7 +223,7 @@
     <button class="btn" id="entrar">Abrir el calendario ✨</button>
   </div>
 </div>
-
+ 
 <div class="wrap">
   <header>
     <span class="sello">Diciembre 2026</span>
@@ -233,7 +233,7 @@
   <div class="grilla" id="grilla"></div>
   <footer>Hecho con cariño · De: C</footer>
 </div>
-
+ 
 <!-- ===== MODAL ===== -->
 <div class="modal" id="modal">
   <div class="tarjeta">
@@ -243,7 +243,7 @@
     <div class="m-cuerpo" id="m-cuerpo"></div>
   </div>
 </div>
-
+ 
 <script>
 /* =========================================================
    ⬇⬇  AQUÍ SE EDITA EL CONTENIDO DE CADA DÍA  ⬇⬇
@@ -255,9 +255,9 @@
 const YEAR  = 2026;   // año
 const MONTH = 12;     // mes (12 = diciembre)
 const TOTAL_DIAS = 24;
-
+ 
 const CONTENIDO = {
-
+ 
   1: {
     tipo:'poema',
     titulo:'Lo de hoy es un poema',
@@ -282,7 +282,7 @@ const CONTENIDO = {
     cierre:'Y bueno... eso. No todos los días me pongo tan cursi, así que aprovéchalo.',
     firma:'De: C'
   },
-
+ 
   2: {
     tipo:'cupon',
     titulo:'Lo de hoy no se usa en cualquier momento',
@@ -291,7 +291,7 @@ const CONTENIDO = {
     detalle:'El día, el lugar y el plan los eliges tú. Del resto me encargo yo.',
     nota:'Canjeable cuando se te antoje. Este no vence nunca.'
   },
-
+ 
   /* --- Días 3, 4 y 5: cupones de ejemplo, cámbialos a tu gusto --- */
   3: {
     tipo:'santa',
@@ -361,7 +361,7 @@ const CONTENIDO = {
       'Te cumplo un deseo, el que sea (dentro de lo posible 😅)'
     ]
   },
-
+ 
   6: {
     tipo:'cancion',
     titulo:'Día 6',
@@ -374,13 +374,41 @@ const CONTENIDO = {
     despedida:'Y para despedirme, porque ¿cómo me voy sin algo de Navidad? Te dejo una canción. Quiero que cuando la escuches, me recuerdes. Sé que es casi imposible que la pongan en algún lado (no mucha gente la conoce)... así que será una más de nuestras canciones.',
     cancionTitulo:'Introducing Me — Camp Rock 2',
     youtubeId:'4sLnp4so6P4'
+  },
+ 
+  7: {
+    tipo:'texto',
+    titulo:'Un día de suerte',
+    parrafos:[
+      'El 7 dicen que es un número de la suerte, eh. Espero que tú sigas teniendo toda la suerte a tu favor, siempre.',
+      'Este día está combinado con un regalo, de esos que debería haber ido obteniendo o haciendo. Si mi yo del hoy no te lo entrega, es porque pasó algo. De igual forma, creo que te vendría bien:',
+      '<span class="libro-card" style="display:block"><span class="libro-cap" style="display:block">Tu regalo</span><span class="libro-extracto" style="display:block">Es una hermana para Luna, pero no de las clásicas, sino algo único.</span></span>'
+    ],
+    firma:'De: C'
   }
-
-  /* Del 7 en adelante lo vamos agregando juntos. */
+ 
+  /* Del 8 al 23 los vamos agregando juntos. */
+  /* El 24 está escrito abajo (DIA_24_PAUSADO) pero NO activo todavía. */
 };
-
+ 
+/* ---------- DÍA 24 (PAUSADO) ----------
+   Mientras esto no esté dentro de CONTENIDO, la puerta 24 muestra "Pronto...".
+   Para activarlo, agrega esta línea justo debajo:  CONTENIDO[24] = DIA_24_PAUSADO;  */
+const DIA_24_PAUSADO = {
+  tipo:'texto',
+  titulo:'Hoy es el día más especial de todos',
+  parrafos:[
+    'Bueno, hoy es el día más especial de todos, quién diría que ya no lo pasaremos hablando, y ya pronto iniciará un nuevo año, acabamos de expresar todo y me rendí, me gustaría decirte que en realidad lo hice pero no, solo te mentí por primera vez y sé que cuando leas esto te molestarás por ello, lo entiendo completamente pero mi regalo será este, desaparecer de tu vida finalmente, es complicado y confuso, te escribo esto con los ojos cristalinos, en realidad no quería que pasara tan pronto, esperaba mucho más tiempo, pero hey, se supone que hoy no es para llorar, es para pasarlo en familia así que sonríe tontita, aún te queda una vida por delante, tus estudios que aunque ya no esté aquí no significa que no tengas que terminarlos, tienes que ser esa mujer que cumpla todos sus logros sola, y seguir siendo tan independiente como eres, no cambies ann, y si lo haces que sea para mejor, realmente estaré aquí siempre, tienes cupones que dejé durante todos estos días para romper todo en cualquier momento y sé que si los usas no será porque algo llegue a cambiar sino porque realmente me necesitas, de verdad quiero que seas feliz ann es lo único que quiero, acepté que no podía hacerlo yo y que prontamente te comprometerás con hallan y espero puedan ser felices juntos.',
+    'Ya lo había aceptado a pesar de mis celos, que dindindin eran por esto, sabía que en algún punto de la historia iba a pasar quiera o no, pero bueno, parezco un dolido dramático eh, quiero que cada vez que quieras hablarme vuelvas aquí y leas esto, porque sé que solo me hablarás para saber si estoy bien y lograré extender el cómo hablamos, te diré todo lo que necesitas saber para todo el próximo año, primero empezaré con un',
+    'Feliz cumpleaños mi niña de ojos lindos, hoy se cumple un año más, ya estamos más viejita eh, espero lo pases bien con tu familia y que hayas recibido hartos regalos, conociéndote estarías agradecida con cualquiera de ellos...',
+    'Ya ha pasado un mes, ya es mi cumpleaños eh, no es necesario que me mandes un mensaje, sé que dirías ya lo imaginé, a las 00:00:01 segundos la verdad, aprecio mucho que lo intentaras pero no es necesario.',
+    'Felicitaciones por aprobar tus ramos, ya va faltando menos para que acabes eh.',
+    'Ya es otoño... qué rápido avanza el tiempo... me pregunto si ya se te habrá olvidado mi aroma... me pregunto si ya no estoy en tus pensamientos.'
+  ]
+};
+ 
 /* ========================================================= */
-
+ 
 /* ---------- estrellas ---------- */
 (function(){
   const c=document.getElementById('cielo');let s='';
@@ -389,7 +417,7 @@ const CONTENIDO = {
   }
   c.innerHTML=s;
 })();
-
+ 
 /* ---------- nieve ---------- */
 const prefiereQuieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){
@@ -402,24 +430,24 @@ const prefiereQuieto = window.matchMedia('(prefers-reduced-motion: reduce)').mat
   }
   n.innerHTML=s;
 })();
-
+ 
 /* ---------- lógica del calendario ---------- */
 const PREVIEW = /[?&](preview|todo)=?1?/.test(location.search) || location.search.includes('preview');
 const grilla=document.getElementById('grilla');
 const ORDEN=[1,5,12,3,18,7,23,9,2,15,20,6,11,24,4,16,8,21,13,10,22,14,19,17]; // orden visual mezclado (no ordenado)
-
+ 
 function fechaDia(d){ return new Date(YEAR, MONTH-1, d, 0,0,0,0); }
 function estaDesbloqueado(d){ return PREVIEW || (new Date() >= fechaDia(d)); }
-
+ 
 const LS_KEY='adviento_abiertas_'+YEAR;
 function abiertas(){ try{return JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){return [];} }
 function marcarAbierta(d){ const a=abiertas(); if(!a.includes(d)){a.push(d);localStorage.setItem(LS_KEY,JSON.stringify(a));} }
-
+ 
 const LS_CARTAS='adviento_cartas_'+YEAR;
 function cartasEnviadas(){ try{return JSON.parse(localStorage.getItem(LS_CARTAS))||[];}catch(e){return [];} }
 function cartaEnviada(d){ return cartasEnviadas().includes(d); }
 function marcarCartaEnviada(d){ const a=cartasEnviadas(); if(!a.includes(d)){a.push(d);localStorage.setItem(LS_CARTAS,JSON.stringify(a));} }
-
+ 
 /* ====== REGISTRO PRIVADO → Hoja de Google (solo tú lo ves, ella no) ======
    Cada vez que ella abre una puerta por primera vez, y cuando envía
    su carta a Santa, se registra una fila en TU hoja de cálculo privada
@@ -431,7 +459,7 @@ const GFORM = {
   entryEvento:  'entry.94015153',   // campo "Evento"
   entryDetalle: 'entry.66320889'    // campo "Detalle"
 };
-
+ 
 function enviarRegistro(datos){
   if(!GFORM.url || !GFORM.entryEvento) return;
   const detalle = datos.texto ? datos.texto : (datos.cuando || new Date().toLocaleString('es-CL'));
@@ -446,7 +474,7 @@ function enviarRegistro(datos){
     }).catch(function(){});
   }catch(e){}
 }
-
+ 
 /* ====== Raspa y gana (puerta 4) ====== */
 let raspaInterval=null;
 function raspaCount(d){ try{return parseInt(localStorage.getItem('adviento_raspa_'+YEAR+'_'+d),10)||0;}catch(e){return 0;} }
@@ -459,7 +487,7 @@ function contenidoRaspa(item){
   return '<div class="raspa-msg">'+(item.texto||'')+'</div>';
 }
 function textoPlano(item){ return item.tipo==='cupon' ? ('CUPÓN: '+(item.concepto||'')+' — '+(item.detalle||'')) : (item.texto||''); }
-
+ 
 function initRaspa(canvas, onDone){
   const card=canvas.parentElement;
   const ctx=canvas.getContext('2d');
@@ -485,7 +513,7 @@ function initRaspa(canvas, onDone){
   canvas.addEventListener('pointerup',up);
   canvas.addEventListener('pointerleave',up);
 }
-
+ 
 function renderRaspa(d, data, cuerpo){
   const total=data.raspas.length;
   const start=fechaDia(4).getTime();
@@ -542,24 +570,24 @@ function renderRaspa(d, data, cuerpo){
   raspaInterval=setInterval(actualizarStatus,1000);
   pintar();
 }
-
+ 
 /* ====== Ruleta (puerta 5) ====== */
 let ruletaInterval=null;
 function rulRes(d){ try{return JSON.parse(localStorage.getItem('adviento_rulres_'+YEAR+'_'+d))||[];}catch(e){return [];} }
 function setRulRes(d,a){ try{localStorage.setItem('adviento_rulres_'+YEAR+'_'+d, JSON.stringify(a));}catch(e){} }
 function rulFin(d){ try{return JSON.parse(localStorage.getItem('adviento_rulfin_'+YEAR+'_'+d));}catch(e){return null;} }
 function setRulFin(d,o){ try{localStorage.setItem('adviento_rulfin_'+YEAR+'_'+d, JSON.stringify(o));}catch(e){} }
-
+ 
 function renderRuleta(d, data, cuerpo){
   const premiosN=data.premios, premiosD=data.premiosDorada;
   const start=fechaDia(5).getTime();
   const H=3600000;
   let girando=false, modoDorada=false;
   window.__rulRot=0;
-
+ 
   function spinsUnlocked(){ if(PREVIEW) return 3; return Math.max(0, Math.min(3, Math.floor((Date.now()-start)/(8*H))+1)); }
   function riskOpen(){ return PREVIEW || (Date.now() >= start + 16*H); }
-
+ 
   function dibujar(premios, dorada){
     const n=premios.length, size=260, r=128, cx=130, cy=130, seg=360/n;
     const pal = dorada ? ['#e8c06a','#caa23e','#f0d79a','#b8862a'] : ['#c0392b','#1f7a52','#d98f3d','#2e6b4f'];
@@ -578,14 +606,14 @@ function renderRuleta(d, data, cuerpo){
     s+='</svg>';
     return '<div class="ruleta-wrap '+(dorada?'dorada':'')+'"><div class="ruleta-pointer"></div>'+s+'</div>';
   }
-
+ 
   function legend(premios, dorada){
     let h='<details class="ruleta-leyenda"><summary>Ver premios ('+(dorada?'dorada':'normal')+')</summary><ol>';
     premios.forEach(function(p){ h+='<li>'+p+'</li>'; });
     h+='</ol></details>';
     return h;
   }
-
+ 
   function girar(premios, dorada, onLanded){
     if(girando) return;
     girando=true;
@@ -601,7 +629,7 @@ function renderRuleta(d, data, cuerpo){
     svg.style.transform='rotate('+window.__rulRot+'deg)';
     setTimeout(function(){ girando=false; onLanded(idx); }, 4350);
   }
-
+ 
   function estadoTexto(){
     const done=rulRes(d).length, unlocked=spinsUnlocked();
     const puede=done<unlocked && done<3;
@@ -613,17 +641,17 @@ function renderRuleta(d, data, cuerpo){
     } else s+=' Ya usaste tus 3 tiradas.';
     return s;
   }
-
+ 
   function tarjetaPremio(txt, dorada){
     return '<div class="cupon'+(dorada?' cupon-dorado':'')+'" style="margin-top:8px"><div class="vale">'+(dorada?'Premio dorado':'Tu premio')+'</div><div class="concepto">'+txt+'</div><div class="tijera">✂ - - - - - - - -</div></div><p class="cupon-nota">'+(dorada?'Te la jugaste y salió esto. ⭐':'Elegiste este. 💛')+'</p>';
   }
-
+ 
   function mostrarTirada(idx, n){
     const info=document.getElementById('ruleta-info'); if(!info) return;
     info.innerHTML='<div class="ruleta-landed">🎯 Giro '+n+': <strong>'+premiosN[idx]+'</strong></div>';
     setTimeout(actualizarControles, 1700);
   }
-
+ 
   function actualizarControles(){
     const info=document.getElementById('ruleta-info'); if(!info) return;
     const res=rulRes(d), unlocked=spinsUnlocked(), done=res.length;
@@ -654,7 +682,7 @@ function renderRuleta(d, data, cuerpo){
       document.getElementById('btn-risk-no').onclick=function(){ actualizarControles(); };
     };
   }
-
+ 
   function pintarTodo(){
     const fin=rulFin(d);
     let html='<p style="white-space:pre-line">'+(data.intro||'')+'</p>';
@@ -686,7 +714,7 @@ function renderRuleta(d, data, cuerpo){
     window.__rulRot=0;
     actualizarControles();
   }
-
+ 
   let lastU=spinsUnlocked(), lastR=riskOpen();
   function tick(){
     if(rulFin(d)||modoDorada||girando) return;
@@ -698,7 +726,7 @@ function renderRuleta(d, data, cuerpo){
   ruletaInterval=setInterval(tick,1000);
   pintarTodo();
 }
-
+ 
 /* ====== Canción / despedida (puerta 6) ====== */
 function renderCancion(d, data, cuerpo){
   const id=data.youtubeId||'';
@@ -723,7 +751,7 @@ function renderCancion(d, data, cuerpo){
   html+='<iframe id="yt-cancion" allow="autoplay" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" '
       + 'src="https://www.youtube.com/embed/'+id+'?autoplay=1&enablejsapi=1&playsinline=1&loop=1&playlist='+id+'"></iframe>';
   cuerpo.innerHTML=html;
-
+ 
   let sonando=true;
   const toggle=document.getElementById('cancion-toggle');
   toggle.onclick=function(){
@@ -733,14 +761,14 @@ function renderCancion(d, data, cuerpo){
     toggle.textContent = sonando?'⏸ Pausar':'▶ Reanudar';
   };
 }
-
+ 
 const nombresMes=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-
+ 
 function hoyEs(d){
   const h=new Date();
   return h.getFullYear()===YEAR && h.getMonth()===MONTH-1 && h.getDate()===d;
 }
-
+ 
 function render(){
   grilla.innerHTML='';
   ORDEN.forEach(d=>{
@@ -761,7 +789,7 @@ function render(){
     grilla.appendChild(el);
   });
 }
-
+ 
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
 function abrirDia(d){
@@ -770,7 +798,7 @@ function abrirDia(d){
   document.getElementById('m-dia').textContent=`${d} de ${nombresMes[MONTH-1]}`;
   const tit=document.getElementById('m-titulo');
   const cuerpo=document.getElementById('m-cuerpo');
-
+ 
   if(!data){
     tit.textContent='Pronto...';
     cuerpo.innerHTML=`<p style="text-align:center">Aún no hay nada escrito aquí 💛<br>Vuelve pronto, lo estamos preparando.</p>`;
@@ -843,7 +871,7 @@ function abrirDia(d){
     tit.textContent=data.titulo||'';
     cuerpo.innerHTML=(data.parrafos||[]).map(p=>`<p>${p}</p>`).join('')+(data.firma?`<div class="firma">— ${data.firma}</div>`:'');
   }
-
+ 
   marcarAbierta(d);
   abiertoEn=Date.now();
   modal.classList.add('show');
@@ -855,15 +883,15 @@ document.getElementById('cerrar').addEventListener('click',cerrarModal);
 modal.addEventListener('mousedown',e=>{ bajoEnFondo=(e.target===modal); });
 modal.addEventListener('click',e=>{ if(e.target===modal && bajoEnFondo && Date.now()-abiertoEn>250) cerrarModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarModal(); });
-
+ 
 /* ---------- re-chequear cada minuto (desbloqueo a las 00:00) ---------- */
 setInterval(render, 60*1000);
-
+ 
 /* ---------- bienvenida ---------- */
 document.getElementById('entrar').addEventListener('click',()=>{
   document.getElementById('bienvenida').classList.add('oculta');
 });
-
+ 
 /* ---------- aviso de preview ---------- */
 if(PREVIEW){
   const a=document.createElement('div');
@@ -871,8 +899,9 @@ if(PREVIEW){
   a.textContent='Modo vista previa: todas las puertas abiertas (solo tú ves esto con ?preview)';
   document.body.appendChild(a);
 }
-
+ 
 render();
 </script>
 </body>
 </html>
+ 
